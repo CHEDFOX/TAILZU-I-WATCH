@@ -14,6 +14,13 @@ The watch reads no health itself. Apple Watch already puts steps and workouts in
 app already sends them to the bots you turned Health on for. A second copy from the watch would be refused (one source per
 bot, one row per day).
 
+## The look
+
+X0's own, the same as the iPhone's X0 widget and Bots at work Live Activity (TAILZU-FRONTEND `app/targets/widgets`): ink on
+black, the widget's dark palette, a bot's colour only where it means that bot (its face, its working dot, its stage bar),
+the suggested answer as the one filled pill, "● NEEDS YOU · CODE BOT", and the bots' faces and Blip from the widget's own
+art (`watch/Assets.xcassets`, copied from `app/targets/widgets/Assets.xcassets`). `watch/Theme.swift` holds it.
+
 ## Layout
 
 ```
@@ -25,6 +32,8 @@ watch/          the watch app (an @bacons/apple-targets "watch" target)
   NowView.swift, AskView.swift, MovesView.swift
   Face.swift         what the complication shows, written to the App Group after each glance
   Store.swift        the Keychain
+  Theme.swift        X0's palette, bot colours, faces, pills and marks
+  Assets.xcassets    the bots' faces and Blip
 complication/   the complication (a "watch-widget" target, embedded in the watch app)
 ```
 
