@@ -14,7 +14,8 @@ typed on the wrist.
 
 X0's own, the same as the iPhone's X0 widget and Bots at work Live Activity (TAILZU-FRONTEND `app/targets/widgets`): ink on
 black, the widget's dark palette, a bot's colour only where it means that bot (its face, its working dot, its stage bar),
-the suggested answer as the one filled pill, "● NEEDS YOU · CODE BOT", and the bots' faces and Blip from the widget's own
+the suggested answer as the one filled pill, "● NEEDS YOU · CODE BOT", Blip on Talk in the desktop Ask's moves (listen,
+think, a hop when done), and the bots' faces and Blip's poses from the widget's own
 art (`watch/Assets.xcassets`, copied from `app/targets/widgets/Assets.xcassets`). `watch/Theme.swift` holds it.
 
 ## Layout
@@ -25,7 +26,7 @@ watch/          the watch app (an @bacons/apple-targets "watch" target)
   PhoneLink.swift    WatchConnectivity: the sign-in the iPhone app hands over
   Session.swift      the watch's own Supabase session, made from its key; every server call goes through it
   API.swift          the server calls and their shapes
-  TalkView.swift     the one button: records, sends, shows the answer
+  TalkView.swift     Blip as the one button: listens, sends, shows the answer, with the desktop Ask's moves
   NowView.swift      the updates
   Info.plist         the microphone's reason, as the person is asked
   Face.swift         what the complication shows, written to the App Group after each glance
