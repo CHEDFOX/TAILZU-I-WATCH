@@ -5,7 +5,7 @@ typed on the wrist.
 
 | Page | What it does | Server route (all already there for the phone) |
 |------|--------------|------------------------------------------------|
-| **Talk** | One button: tap, say what you need done, tap again. X0 answers, or hands it to the bot whose work it is | `POST /v1/transcribe-clean`, then `POST /v1/ask` (the front door) |
+| **Talk** | Hands free: start it once (tap Blip, Double Tap, or "Hey Siri, talk to X0"), then talk. It sends when you stop, X0 answers aloud in your X0 voice, and Blip listens again. "Hey Siri, ask X0" works without opening the app | `POST /v1/transcribe-clean`, `POST /v1/ask` (the front door), `POST /v1/speak` |
 | **Now** | Updates: what needs you, answered with a tap; what the bots are doing; what finished | `GET /v1/shell/glance?v=2`, `POST /v1/widgets/act` |
 | Notifications | X0's own, from the iPhone, with their buttons (Reply by voice, Done, Yes / No) | none here: watchOS shows the iPhone's, and the iPhone app answers the buttons in the background |
 | Complication | Questions waiting, or bots working, with the lock-safe line | none: it reads what the app last wrote |
@@ -18,6 +18,11 @@ the suggested answer as the one filled pill, "● NEEDS YOU · CODE BOT", Blip o
 draws him (his long neck, a full turn of his head, listening with antenna, eye and mouth), and the bots' faces from the widget's own
 art (`watch/Assets.xcassets`, copied from `app/targets/widgets/Assets.xcassets`). `watch/Theme.swift` holds it.
 
+## Accessibility
+
+Text follows the watch's text size (`x0Font`, scaled like SwiftUI's own styles); with Reduce Motion on, Blip holds still and
+only changes pose; Blip can be pressed with Double Tap; Siri starts a conversation, or asks X0 without the app.
+
 ## Layout
 
 ```
@@ -26,7 +31,8 @@ watch/          the watch app (an @bacons/apple-targets "watch" target)
   PhoneLink.swift    WatchConnectivity: the sign-in the iPhone app hands over
   Session.swift      the watch's own Supabase session, made from its key; every server call goes through it
   API.swift          the server calls and their shapes
-  TalkView.swift     Blip as the one button: listens, sends, shows the answer
+  TalkView.swift     the hands-free conversation: listens, sends on quiet, reads the answer aloud, listens again
+  Intents.swift      Siri: "Talk to X0" and "Ask X0"
   BlipView.swift     Blip drawn as the desktop's Ask draws him (blip.js), in his card poses and listening moves
   NowView.swift      the updates
   Info.plist         the microphone's reason, as the person is asked
