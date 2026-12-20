@@ -6,7 +6,7 @@ typed on the wrist.
 | Page | What it does | Server route (all already there for the phone) |
 |------|--------------|------------------------------------------------|
 | **Talk** | Hands free: start it once (tap Blip, Double Tap, or "Hey Siri, talk to X0"), then talk. It sends when you stop, X0 answers aloud in your X0 voice, and Blip listens again. "Hey Siri, ask X0" works without opening the app | `POST /v1/transcribe-clean`, `POST /v1/ask` (the front door), `POST /v1/speak` |
-| **Now** | Updates: what needs you, answered with a tap; what the bots are doing; what finished | `GET /v1/shell/glance?v=2`, `POST /v1/widgets/act` |
+| **Now** | Updates with as few words as possible: a bot that needs you (its face, its question, the answers), the job under way (face and stage bar), what finished (face and check), every bot as its face with its mark | `GET /v1/shell/glance?v=2`, `POST /v1/widgets/act` |
 | Notifications | X0's own, from the iPhone, with their buttons (Reply by voice, Done, Yes / No) | none here: watchOS shows the iPhone's, and the iPhone app answers the buttons in the background |
 | Complication | Questions waiting, or bots working, with the lock-safe line | none: it reads what the app last wrote |
 
@@ -14,8 +14,9 @@ typed on the wrist.
 
 X0's own, the same as the iPhone's X0 widget and Bots at work Live Activity (TAILZU-FRONTEND `app/targets/widgets`): ink on
 black, the widget's dark palette, a bot's colour only where it means that bot (its face, its working dot, its stage bar),
-the suggested answer as the one filled pill, "● NEEDS YOU · CODE BOT", Blip on Talk drawn and moving as the desktop's Ask
-draws him (his long neck, a full turn of his head, listening with antenna, eye and mouth), and the bots' faces from the widget's own
+the suggested answer as the one filled pill, "● NEEDS YOU · CODE BOT", Blip on Talk as the desktop's Ask has him now: the whole of
+him on the floor, in the catalog's moves for each part of a conversation, growing biggest while he listens, his neck now and then
+far too long; no words on Talk unless the person must act, and the bots' faces from the widget's own
 art (`watch/Assets.xcassets`, copied from `app/targets/widgets/Assets.xcassets`). `watch/Theme.swift` holds it.
 
 ## Accessibility
@@ -33,7 +34,7 @@ watch/          the watch app (an @bacons/apple-targets "watch" target)
   API.swift          the server calls and their shapes
   TalkView.swift     the hands-free conversation: listens, sends on quiet, reads the answer aloud, listens again
   Intents.swift      Siri: "Talk to X0" and "Ask X0"
-  BlipView.swift     Blip drawn as the desktop's Ask draws him (blip.js), in his card poses and listening moves
+  BlipView.swift     Blip as the desktop's Ask has him (blip.js walkerFigure, dithered; body.js's choreography)
   NowView.swift      the updates
   Info.plist         the microphone's reason, as the person is asked
   Face.swift         what the complication shows, written to the App Group after each glance
