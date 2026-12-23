@@ -70,4 +70,4 @@ node tools/watch-sync.mjs ../TAILZU-I-WATCH
 
 That copies `watch/` and `complication/` into `app/targets/watch` and `app/targets/watch-complication`. Commit the copies
 there; `npx expo prebuild` (or an EAS build) then adds both targets to the iPhone app's Xcode project. Bundle ids:
-`com.tulmi.app.watchkitapp` and `com.tulmi.app.watchkitapp.complication`. Needs watchOS 10.
+`com.tulmi.app.watchkitapp` and `com.tulmi.app.watchkitapp.widget`. Needs watchOS 10.
